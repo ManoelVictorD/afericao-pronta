@@ -1,0 +1,33 @@
+{
+  "dir": "dist",
+  "base": "/",
+  "toolsDir": ".",
+  "baseline": "tests/visual/baseline-desktop.png",
+  "maxDiffRatio": 0.045,
+  "estados": {
+    "carregando": {
+      "atrasarPadrao": "**/*.js"
+    },
+    "vazio": {
+      "passos": [
+        {
+          "clicarTexto": "Painel da plataforma",
+          "papel": "link"
+        },
+        {
+          "esperaTexto": "Fila de avaliações deste tenant"
+        }
+      ]
+    },
+    "erro": {
+      "passos": [
+        {
+          "clicarTexto": "Registrar avaliação na fila"
+        },
+        {
+          "esperaTexto": "Dados recusados"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# Auditoria especializada: Aferição Pronta (AUD-01 a AUD-09)
+
+Auditoria de nascimento do lote de 20/12/2026, aprovado em 19/12/2026. Cada auditor reprova corrigindo na mesma passada e re-verificando. Veredito e evidência ficam na mesma linha da tabela, amarrados a artefato, teste, screenshot ou relatório executável deste repositório, nunca a menção solta.
+
+| Auditor | Veredito | Evidência conferida |
+|---|---|---|
+| AUD-01 design e personalidade | PASSA | evidência: identidade própria de portaria de idade com tokens versionados em `src/styles.css` (creme `#fdf3e7`, ameixa `#3d1145`, coral `#d64524`, menta `#1f7a6d`, carimbo retangular), diferenciação contra paleta Armadaine provada no teste `tests/elevacao-guard.test.js` e screenshots dos três viewports olhados |
+| AUD-02 layout visual | PASSA | evidência: screenshot desktop 1440x900, tablet 768x1024 e celular 390x844 em `tests/visual-baselines/`, regressão visual com baseline versionada em `scripts/qa-visual.mjs` e `scripts/a11y-visual-check.mjs`, zero overflow horizontal e zero sobreposição ou corte nas telas-chave |
+| AUD-03 UX e navegação | PASSA | evidência: roteiro de teclado em `scripts/teclado-check.mjs` verde com skip link, foco visível, movimento reduzido e ordem natural de tabulação; estados carregando, vazio, erro e sucesso exercitados no QA visual e nomeados em `docs/DESIGN.md` |
+| AUD-04 acessibilidade e performance | PASSA | evidência: axe sem violação serious ou critical nos três viewports pelo gate `scripts/qa-visual.mjs`, contraste AA registrado em `docs/DESIGN.md` e budget de performance executável em `scripts/perf-budget.mjs` com teto em `scripts/perf-budget.json` reprovando estouro |
+| AUD-05 front-end e código | PASSA | evidência: `src/main.js` abaixo do teto de monolito, sem innerHTML dinâmico com proibição no `eslint.config.mjs`, console silencioso provado por `scripts/console-check.mjs` com escuta de console e pageerror, suite Vitest e typecheck no CI |
+| AUD-06 back-end e segurança | PASSA | evidência: servidor Node sem dependência de runtime em `src/server.mjs` com isolamento multi-tenant no servidor (cruzado responde 404, papel sem permissão responde 403), scrypt, comparação em tempo constante, sessão expirável e revogável, testes HTTP adversariais em `tests/servidor.test.js` e `tests/credenciais.test.js` |
+| AUD-07 full-stack e contratos | PASSA | evidência: mesma lógica pura de `src/lib/afericao.js` roda na interface e no servidor, contrato em `docs/API.md`, testes de domínio, HTTP adversarial, credenciais e antecipatórios na suite, cobertura com threshold bloqueante e mutação dirigida com break em `scripts/mutation-check.mjs` |
+| AUD-08 arsenal aplicado | PASSA | evidência: cadeia referência, decisão e evidência registrada em `docs/ARSENAL-2026-12-19.md` e na matriz de cobertura abaixo, com OWASP ASVS, NIST SP 800-63B, LGPD, WCAG 2.2 AA e hardening de GitHub Actions aplicados em código e teste, não só citados |
+| AUD-09 revisão cética | PASSA | evidência: refutação conferida item a item contra o HEAD, limites honestos no README e em `docs/THREAT-MODEL.md` sem prometer aprovação da ANPD, documento e imagem nunca recebidos nem guardados, canário A49 plantado sem acesso e padrão file-system-race herdado e provado em `tests/file-system-race.test.js` |
+
+## Matriz de cobertura do estudo diário
+
+Cadeia referência -> decisão -> evidência de cada item do estudo aplicado a este repositório. Item contemplado já existia com prova; item inserido agora entrou nesta correção com código, teste e evidência na mesma passada. Nenhum item aplicável fica pulado: o que não se aplica é N/A por superfície inexistente, com motivo escrito.
+
+| Referência estudada | Decisão neste repo | Evidência | Estado |
+|---|---|---|---|
+| CodeQL js/file-system-race (CWE-367, alerta 7 em `scripts/format-check.mjs`) | leitura só por descritor: openSync, fstatSync(fd), readFileSync(fd), closeSync, árvore com Dirent, sem checagem de nome antes de operar, em todos os scripts com o mesmo padrão | `tests/file-system-race.test.js` reprova qualquer checagem prévia por nome e executa format-check e zap-check de verdade | inserido agora |
+| OWASP ASVS e Cheat Sheets (autenticação, sessão, autorização) | scrypt, sessão expirável e revogável, matriz de papéis e isolamento por tenant no servidor, fail-closed fora da demo | `tests/credenciais.test.js` e `tests/servidor.test.js` | contemplado |
+| OWASP Top 10 (acesso quebrado, injeção, SSRF) | documento e imagem nunca recebidos, normalização campo a campo, sem innerHTML dinâmico, CSP e cabeçalhos | `tests/afericao.test.js`, `tests/elevacao-guard.test.js`, `eslint.config.mjs` | contemplado |
+| NIST SP 800-63B (senhas e limitação de tentativas) | senha longa sem regra arbitrária de composição, limitação de tentativas e comparação em tempo constante | `tests/credenciais.test.js`, `src/server.mjs` | contemplado |
+| LGPD, Lei 13.709/2018 (minimização, exportação, exclusão) | plataformas fictícias na demo, exportação e purga por tenant, minimização e prova mínima sem documento | `PRIVACY.md`, `tests/servidor.test.js` | contemplado |
+| Guia de Aferição de Idade da ANPD (09/12/2026) | autodeclaração vedada em conteúdo proibido a menores, prazos 17/03/2027 e 18/03/2027 com frescor vigiado | `src/lib/afericao.js`, `tests/afericao.test.js`, `scripts/check-frescor.mjs` | contemplado |
+| WCAG 2.2 AA (contraste, foco, teclado) | skip link, foco visível, movimento reduzido, axe reprovando serious e critical | `scripts/teclado-check.mjs`, `scripts/qa-visual.mjs` | contemplado |
+| GitHub Actions hardening (SHA, permissões mínimas, cooldown) | actions fixadas por SHA com actions.lock, Dependabot com cooldown, scanners no CI | workflows do repositório e CI verde no HEAD | contemplado |
+| Canarytokens (tripwire A49) | URL https do canário idêntica no README e no THREAT-MODEL, nunca acessada | trava canary-trava verde no CI | contemplado |
+| ECA Digital, multa de até 10% com teto de R$ 50 milhões (análise de mercado de 18/12/2026) | fato datado no relatório de prontidão, sem inventar número além da fonte | `src/lib/afericao.js`, `docs/PRODUTO.md` | contemplado |
+
+## Nascimento
+
+Documento escrito no nascimento já no formato verificável: identificador do auditor, veredito e evidência na mesma linha, com a matriz de cobertura acima. O padrão contra file-system-race veio do modelo do mesmo tipo e é provado por regressão neste repositório.

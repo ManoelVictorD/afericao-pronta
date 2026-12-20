@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aferição Pronta: idade por nível de risco, sem guardar documento</title>
+<meta name="description" content="SaaS de aferição de idade por nível de risco conforme o Guia da ANPD de 09/12/2026: classificação por serviço, fluxo proporcional, prova mínima sem guardar documento, trilha auditável e relatório de prontidão.">
+<meta name="theme-color" content="#3d1145">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="a11y-elevacao.css">
+<meta property="og:title" content="Aferição Pronta">
+<meta property="og:description" content="Checkbox de idade não é aferição: risco por serviço, fluxo proporcional, prova mínima sem guardar documento e prontidão com fonte e data.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip-link" href="#app">Pular para o conteúdo</a>
+<header class="topo"><div class="interno">
+<a class="marca" href="#/"><span class="carimbo-mini" aria-hidden="true">18+</span> Aferição Pronta<small>a portaria que prova sem guardar documento</small></a>
+<nav aria-label="Navegação principal"><a href="#/">Avaliar fluxo</a><a href="#/painel">Painel da plataforma</a><a href="#/metodo">Método e fontes</a></nav>
+<span class="faixa-topo">Demonstração com plataformas fictícias</span>
+</div></header>
+<main id="app" tabindex="-1" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton" aria-hidden="true"></div><p>Carregando a classificação de risco…</p></div><noscript><p class="erro">O Aferição Pronta precisa de JavaScript. Nesta demonstração tudo roda localmente, no seu aparelho.</p></noscript></main>
+<footer class="rodape"><p>Aferição Pronta: <strong>provar a faixa etária sem virar depósito de documento de menor</strong>. Guia da ANPD de 09/12/2026, adaptação até 17/03/2027. <a href="#/metodo">Método e fontes</a>.</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+<script src="register-sw.js" defer></script>
+</body>
+</html>

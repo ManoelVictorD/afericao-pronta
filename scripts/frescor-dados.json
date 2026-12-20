@@ -1,0 +1,14 @@
+{
+  "itens": [
+    {
+      "nome": "guia-anpd-afericao-idade",
+      "fonte": "Guia de Aferição de Idade da ANPD, de 09/12/2026, fonteData em src/lib/afericao.js",
+      "atualizado_em": "2026-12-09",
+      "validadeDias": 120,
+      "contemEm": {
+        "arquivo": "src/lib/afericao.js",
+        "trecho": "fonteData: '2026-12-09'"
+      }
+    }
+  ]
+}
