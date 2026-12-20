@@ -1,7 +1,8 @@
 {
   "paths": [
     "src",
-    "index.html"
+    "index.html",
+    "public/observabilidade-ui.js"
   ],
   "maxBytes": 79806,
   "nota": "medido 76005 bytes em 20/12/2026 no nascimento +5% ratchet; meta: reduzir"

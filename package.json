@@ -1,18 +1,19 @@
 {
   "description": "Aferição Pronta: SaaS de aferição de idade por nível de risco conforme o Guia da ANPD de 09/12/2026, com fluxo proporcional, prova mínima sem guardar documento, isolamento multi-tenant no servidor e relatório de prontidão.",
   "devDependencies": {
+    "@eslint/js": "9.39.1",
     "@vitest/coverage-v8": "5.1.2",
     "axe-core": "4.14.1",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
     "jsdom": "^27.4.0",
+    "knip": "6.57.0",
     "pixelmatch": "^8.0.0",
     "playwright-core": "^1.55.0",
     "pngjs": "^7.0.0",
     "typescript": "5.9.3",
     "vite": "^6.4.6",
-    "vitest": "^5.1.2",
-    "eslint": "9.39.1",
-    "@eslint/js": "9.39.1",
-    "globals": "16.5.0"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24.24.0"
@@ -37,7 +38,9 @@
     "typecheck": "tsc --noEmit",
     "qa:visual": "node scripts/qa-visual.mjs",
     "teclado-check": "node scripts/teclado-check.mjs",
-    "format-check": "node scripts/format-check.mjs"
+    "format-check": "node scripts/format-check.mjs",
+    "knip": "knip",
+    "links": "node scripts/verificar-links.mjs"
   },
   "type": "module",
   "version": "1.0.0"

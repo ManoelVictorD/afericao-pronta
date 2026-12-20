@@ -68,3 +68,62 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   registrado na matriz quando a superfície de UI muda.
 - ESP-11 (superfície deste repositório): IDOR entre tenants é classe de teste ativa: acesso cruzado responde 404 e exportação e purga são só do próprio tenant; corrida e antecipatórios na suíte; exfiltração contida pela prova mínima sem documento.
 - ESP-13 Privacidade/LGPD/governança de IA Aplicada: minimização por desenho, documento de menor nunca recebido, base legal e retenção com purga por tenant em `PRIVACY.md`, zero telemetria de terceiros, classificação é regra determinística declarada e não IA, com revisão humana do operador como canal de revisão da decisão automatizada (LGPD, art. 20), Shadow AI N/A sem modelo no produto.
+
+## Práticas itemizadas ESP-15 a ESP-21 (baseline A129/A130, 2026-12-20)
+
+Veredito prática a prática, aplicável onde a superfície existe e N/A
+só por superfície inexistente, conferido ao vivo nesta passada.
+
+- ESP-15 Performance: aplicado. Orçamento medido no CI e
+  `lighthouserc.json` com LCP até 2,5 s, CLS até 0,1, bloqueio até
+  200 ms e teto de JavaScript e CSS do resumo de recursos.
+  Core Web Vitals de campo medidos no aparelho por
+  `observabilidade-ui.js`, com diagnóstico de INP por Long Animation
+  Frames: quadro acima de 50 ms com bloqueio e script causador.
+  RAIL, CSS crítico, preload, cache e perfil antes de otimizar
+  declarados em `docs/PERFORMANCE.md`; teste de carga com p95 e p99 além do erro em `tests/carga.k6.js`. HTTP/2 ou superior é o
+  do GitHub Pages onde a demonstração mora, sem servidor próprio
+  para declarar; índice de banco e N+1 são N/A sem banco próprio.
+- ESP-16 Acessibilidade: aplicado e verificado. Skip link com âncora
+  real, landmarks, rótulos e regiões vivas nomeados, foco visível,
+  alvo de toque de 44 por 44 px e linguagem simples. Critérios novos
+  da WCAG 2.2 conferidos um a um: foco não obscurecido (2.4.11) sem
+  elemento fixo cobrindo o foco e com margem de rolagem nos alvos,
+  arrastar com alternativa de toque simples (2.5.7) sem gesto de
+  arrastar obrigatório, alvo mínimo (2.5.8) acima do piso interno de
+  44, ajuda consistente (3.2.6) no mesmo lugar em toda tela, entrada
+  redundante evitada (3.3.7) sem pedir de novo o que já foi dado e
+  autenticação acessível (3.3.8) sem teste de memória onde houver
+  entrada. Axe executável e teclado conferidos no CI.
+- ESP-17 Código limpo: aplicado. `.editorconfig` e `.gitattributes`
+  presentes, lint, formato e typecheck reais reprovando no CI,
+  cache e artefato gerado fora do versionamento, conventional
+  commits declarados no `CONTRIBUTING.md`, refatoração protegida por
+  teste de caracterização antes de mexer no comportamento. Knip executável no CI com entradas declaradas em `knip.json`, achado removido ou justificado um a um, com exceções declaradas para o axe-core lido de node_modules pelos gates visuais e para o runtime externo do k6.
+- ESP-18 Documentação e DX: aplicado. README com o que é, por que,
+  como usar e captura da interface; `CONTRIBUTING.md`,
+  `CODE_OF_CONDUCT.md`, templates de issue e de pull request,
+  `CHANGELOG.md` no formato Keep a Changelog e `SUPPORT.md`.
+  Documentação nos quatro modos do Diátaxis declarada em
+  `docs/DOCUMENTACAO.md`, exemplo executável como está escrito,
+  link relativo quebrado zero conferido por ferramenta no CI e
+  onboarding pelo caminho do README em minutos. Documentação
+  versionada separada é N/A sem versão pública paralela: o documento
+  acompanha a release.
+- ESP-19 Release e supply chain: aplicado. Tag SemVer com release e
+  notas por versão, SBOM anexado e atestação de proveniência do
+  workflow de release. Canal estável e de prévia declarados em
+  `docs/RELEASE.md`, com verificação da atestação por quem consome
+  em `scripts/verificar-atestacao.sh`, identidade do assinante
+  conferida e caminho offline com bundle registrado.
+- ESP-20 Observabilidade: aplicado. Fronteira de erro acessível na
+  interface por `observabilidade-ui.js`, sem vazar dado pessoal.
+  Runbook em `docs/RUNBOOK.md` com sinais, recuperação, postmortem
+  sem culpa, painel de operação e custo de observabilidade zero
+  declarado. Alerta de uptime que fecha só na recuperação e alerta
+  por taxa de queima do orçamento de erro em janelas múltiplas no
+  runbook e em `docs/SLO.md`, com calculadora executável. Métricas
+  RED em serviço e USE em recurso declaradas por superfície no
+  runbook; tracing distribuído é N/A sem serviço próprio em rede e
+  log estruturado vale onde há serviço, sem dado pessoal.
+- ESP-21 Dados, ML e IA Aplicada: aplicado: cartão de modelo existente expandido com avaliação, viés, deriva, alternativa sem automação e humano no circuito; cartão do conjunto de dados em `docs/DATASET-CARD.md`. Saída tratada como não confiável por quem consome, custo e latência locais medidos pelo orçamento, precisão pela suíte do CI.

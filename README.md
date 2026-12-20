@@ -60,3 +60,7 @@ A página pública é demonstração com plataformas fictícias e estado no nave
 ## Licença
 
 MIT. Veja `LICENSE`.
+
+## Documentação
+
+[como a documentação se organiza](docs/DOCUMENTACAO.md), [performance e orçamento](docs/PERFORMANCE.md), [runbook de operação](docs/RUNBOOK.md), [release e verificação de atestação](docs/RELEASE.md), [cartão do conjunto de dados](docs/DATASET-CARD.md) e [cartão do modelo](docs/MODEL-CARD.md).

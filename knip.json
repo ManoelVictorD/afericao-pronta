@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "public/*.js",
+    "scripts/*.mjs",
+    "tests/**/*.js"
+  ],
+  "project": [
+    "src/**/*.{js,mjs}",
+    "scripts/**/*.mjs"
+  ],
+  "ignoreDependencies": [
+    "axe-core",
+    "k6"
+  ]
+}

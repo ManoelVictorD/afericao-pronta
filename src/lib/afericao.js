@@ -28,7 +28,6 @@ export const FONTE = {
   inicioFiscalizacao: '2027-03-18',
 };
 
-export const PAPEIS = ['admin', 'operador', 'publico'];
 
 // Matriz de autorização (a MESMA é aplicada no servidor, nunca só no
 // cliente; o cliente apenas esconde o que o servidor recusaria).
@@ -79,7 +78,7 @@ export function normalizarTenant(bruto) {
   };
 }
 
-export const PUBLICOS = ['criancas', 'adolescentes', 'misto', 'adultos'];
+const PUBLICOS = ['criancas', 'adolescentes', 'misto', 'adultos'];
 
 // Serviço digital do tenant (superfície onde a idade importa):
 // público provável, conteúdo proibido a menores, interação social,
@@ -101,7 +100,7 @@ export function normalizarServico(bruto) {
   };
 }
 
-export const METODOS = [
+const METODOS = [
   'autodeclaracao', 'estimativa-sem-guardar', 'documento-descarte-imediato',
   'conta-verificada', 'responsavel-confirmado', 'cartao-titular',
 ];
@@ -243,8 +242,8 @@ export function provaMinima(tenantId, servicoId, fluxo, agoraMs) {
 }
 
 // --- Fila de avaliações por serviço -------------------------------------
-export const LIMITE_SERVICOS_POR_TENANT = 200;
-export const LIMITE_AVALIACOES_POR_TENANT = 1000;
+const LIMITE_SERVICOS_POR_TENANT = 200;
+const LIMITE_AVALIACOES_POR_TENANT = 1000;
 
 export function cadastrarServico(estado, tenantId, bruto) {
   const tenant = estado.tenants.find((t) => t.id === tenantId);
