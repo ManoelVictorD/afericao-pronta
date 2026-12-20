@@ -1,1 +1,55 @@
-{"background_color": "#fdf3e7", "description": "Aferição de idade por nível de risco: fluxo proporcional, prova mínima sem guardar documento e relatório de prontidão.", "display": "standalone", "icons": [{"purpose": "any", "sizes": "192x192", "src": "icons/icon-192.png", "type": "image/png"}, {"purpose": "any", "sizes": "512x512", "src": "icons/icon-512.png", "type": "image/png"}, {"purpose": "maskable", "sizes": "512x512", "src": "icons/maskable-512.png", "type": "image/png"}], "lang": "pt-BR", "name": "Aferição Pronta", "orientation": "portrait", "scope": "./", "short_name": "Aferição Pronta", "start_url": "./", "theme_color": "#3d1145"}
+{
+  "background_color": "#fdf3e7",
+  "description": "Aferição de idade por nível de risco: fluxo proporcional, prova mínima sem guardar documento e relatório de prontidão.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Aferição Pronta",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Aferição Pronta",
+  "start_url": "./",
+  "theme_color": "#3d1145",
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tela principal no computador"
+    },
+    {
+      "src": "screenshots/celular.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tela principal no celular"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Classificar serviço",
+      "short_name": "Classificar serviço",
+      "url": "./#app"
+    }
+  ]
+}
