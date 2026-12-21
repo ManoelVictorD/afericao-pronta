@@ -16,7 +16,7 @@ Camada de especialistas aplicada no nascimento e verificada no nascimento em 20/
 | ESP-10 | Cloud/DevOps/SRE | PASSA | workflows por SHA com actions.lock, Dependabot com cooldown, Pages publicado, SLO em `docs/SLO.md` e rollback em `docs/ROLLBACK.md` |
 | ESP-11 | Segurança ofensiva | PASSA | HTTP adversarial, credenciais e antecipatórios na suite, canário A49 plantado sem acesso, `docs/TESTE-ADVERSARIO.md` |
 | ESP-12 | Segurança defensiva/AppSec | PASSA | scanners no CI (CodeQL, Semgrep, Gitleaks, Trivy, TruffleHog, zizmor), normalização campo a campo, cabeçalhos, teto de corpo, documento nunca recebido e padrão file-system-race provado com regressão em `tests/file-system-race.test.js` |
-| ESP-13 | Privacidade/LGPD/governança de IA Aplicada | PASSA | minimização, prova mínima sem documento, plataformas fictícias na demo, exportação e purga por tenant em `PRIVACY.md` e `tests/servidor.test.js` |
+| ESP-13 | Privacidade/LGPD/governança de IA Aplicada | PASSA | minimização, prova mínima sem documento, plataformas fictícias na demo, exportação e purga por tenant, estado local cifrado pelo cofre AES-GCM em `src/lib/cofre.js` com migração do legado, exportar e apagar provados em `tests/cofre.test.js` e `PRIVACY.md` |
 | ESP-14 | QA/testes | PASSA | unidade, HTTP adversarial, credenciais, antecipatórios e guardas na suite, matriz em `docs/MATRIZ-TESTES.md` e QA visual executável |
 | ESP-15 | Performance | PASSA | budget de bytes medido e reprovando estouro em `scripts/perf-budget.mjs` com teto em `scripts/perf-budget.json` |
 | ESP-16 | Acessibilidade | PASSA | axe sem serious ou critical, skip link com âncora, foco visível e ordem natural de teclado em `scripts/teclado-check.mjs` |
@@ -142,3 +142,19 @@ alvos de pelo menos 44px, console zero, suíte verde com regressão em
 tetos próprios em `scripts/perf-budget.json`. Funcionalidade,
 segurança e acessibilidade preservadas: núcleo, servidor e matriz de
 autorização intactos.
+
+## Correção ESP-13 em 2026-12-21 (frente B, passada das 13:30)
+
+Veredito ESP-13 no HEAD deste commit: PASSA. A varredura semanal das
+06:45 apontou estado da demonstração (tenants, serviços, avaliações e trilha) persistido em claro no navegador a partir do
+HEAD anterior `777269afd5256e08de1a2f6fcb7fb45c7fdf439d`. Correção aplicada nesta passada: cofre local
+WebCrypto em `src/lib/cofre.js` (AES-GCM 256, chave gerada no aparelho, não
+extraível, guardada no IndexedDB, no padrão provado em agenda-simples
+e simples-hibrido), migração do dado legado em claro na primeira
+carga, fail-closed sem WebCrypto/IndexedDB (nada gravado em claro),
+exportar legível por ação da pessoa e apagar que remove o cifrado e a
+chave. Prova automatizada em `tests/cofre.test.js`: cifra sem vazar texto claro,
+migração do legado, exportar, apagar com cópia antiga indecifrável e
+degradação sem gravar em claro. Interface e identidade visual sem
+mudança de desenho; só o botão de apagar dados do aparelho foi
+acrescentado onde faltava, nas classes já existentes.

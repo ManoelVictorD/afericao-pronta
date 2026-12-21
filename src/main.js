@@ -2,37 +2,35 @@
 // A mesma lógica pura de src/lib/afericao.js roda aqui e no servidor
 // SaaS (src/server.mjs), onde a autorização por papel/tenant é
 // imposta. Nesta página (GitHub Pages) as plataformas são fictícias,
-// ficam só no navegador e nenhum documento é pedido ou guardado.
+// ficam só no navegador, cifradas pelo cofre local (ESP-13), e
+// nenhum documento é pedido ou guardado.
 // Sem innerHTML com dado: estrutura nasce de createElement +
 // textContent.
 import {
-  FONTE, avaliarFluxo, cadastrarServico, classificarRisco,
-  concluirAvaliacao, estadoDemo, exportarTenant, pode,
-  registrarAuditoria, registrarAvaliacao, relatorioProntidao,
-  resumo, verificarTrilha,
+  FONTE, PASSOS_METODO, avaliarFluxo, cadastrarServico, classificarRisco, concluirAvaliacao,
+  estadoDemo, exportarTenant, pode, registrarAuditoria, registrarAvaliacao,
+  relatorioProntidao, resumo, verificarTrilha,
 } from './lib/afericao.js';
+import { criarPersistenciaEstado } from './lib/cofre.js';
 
 const CHAVE = 'afericao-pronta-v1';
+const BANCO_CHAVES = 'cofre-afericao-pronta';
 const app = document.getElementById('app');
 const toast = document.getElementById('toast');
 let papelAtual = 'admin';
-
-function carregar() {
-  try {
-    const bruto = localStorage.getItem(CHAVE);
-    if (bruto) {
-      const dados = JSON.parse(bruto);
-      if (dados && Array.isArray(dados.tenants) && dados.tenants.length && dados.servicos) return dados;
-    }
-  } catch { /* armazenamento indisponível: segue com a demonstração */ }
-  return estadoDemo(Date.now());
-}
-let estado = carregar();
+let estado = estadoDemo(Date.now());
 let tenantAtualId = estado.tenants[0]?.id;
-
-function salvar() {
-  try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch { /* modo privado */ }
-}
+// Estado persistido só cifrado (cofre ESP-13), com migração do legado.
+const persistencia = criarPersistenciaEstado({
+  chaveLocal: CHAVE, dbNome: BANCO_CHAVES,
+  serializar: () => JSON.stringify(estado),
+  aplicar: (texto) => {
+    const dados = JSON.parse(texto);
+    if (!dados || !Array.isArray(dados.tenants) || !dados.tenants.length || !dados.servicos) return false;
+    estado = dados; tenantAtualId = estado.tenants[0]?.id; return true;
+  },
+});
+function salvar() { persistencia.salvar(); }
 function avisar(texto) {
   toast.textContent = texto;
   toast.classList.add('visivel');
@@ -43,6 +41,16 @@ function el(tag, classe, texto) {
   if (classe) no.className = classe;
   if (texto != null) no.textContent = texto;
   return no;
+}
+// Apagar em dois toques: o primeiro pede confirmação no próprio botão.
+function botaoApagarAparelho(aoApagar) {
+  const botao = el('button', 'secundario', 'Apagar dados deste aparelho');
+  let confirmando = false;
+  botao.addEventListener('click', () => {
+    if (!confirmando) { confirmando = true; botao.textContent = 'Confirmar apagar dados deste aparelho'; return; }
+    void persistencia.apagar().then(aoApagar);
+  });
+  return botao;
 }
 function tenantAtual() {
   return estado.tenants.find((t) => t.id === tenantAtualId) ?? estado.tenants[0];
@@ -435,6 +443,13 @@ function paginaPainel() {
     });
     frag.append(botao);
   }
+
+  if (pode(papelAtual, 'lgpd:excluir')) {
+    frag.append(botaoApagarAparelho(() => {
+      estado = estadoDemo(Date.now()); tenantAtualId = estado.tenants[0]?.id;
+      avisar('Dados deste aparelho apagados.'); renderizar();
+    }));
+  }
   return frag;
 }
 
@@ -444,18 +459,7 @@ function paginaMetodo() {
     `${FONTE.nome}, de ${FONTE.fonteData}. ${FONTE.fato}`));
   frag.append(el('h2', null, 'Como a aferição proporcional funciona'));
   const capitulos = el('ol', 'capitulos');
-  const passos = [
-    'Cada serviço é classificado pelo nível de risco: conteúdo proibido a menores, público provável, interação social, compras e dado sensível.',
-    'Conteúdo proibido a menores veda autodeclaração, conforme o Guia da ANPD de 09/12/2026. Checkbox não prova idade.',
-    'O fluxo é proporcional ao nível: quanto maior o risco, mais forte o método e mais curta a retenção.',
-    'Prova mínima sem documento: resultado, método, instante e hash. Documento e imagem nunca ficam guardados.',
-    'Minimização: coletar além do necessário para a decisão é sinal de risco, não de capricho.',
-    'Resultado inconclusivo nunca libera conteúdo restrito. Menoridade identificada vai para rota de proteção.',
-    'Toda avaliação entra em fila por serviço, com deduplicação, conclusão registrada e trilha encadeada por hash.',
-    'Papéis admin, operador e público têm matriz única de autorização, imposta no servidor SaaS. Cada usuário pertence a um tenant e não enxerga outro.',
-    'O relatório de prontidão mostra níveis, vereditos, pendências e distância até 17/03/2027, com fonte e data. Não é aprovação da ANPD nem parecer jurídico.',
-  ];
-  passos.forEach((passo, indice) => {
+  PASSOS_METODO.forEach((passo, indice) => {
     const item = el('li');
     const numero = el('span', 'capitulo-num', String(indice + 1).padStart(2, '0'));
     numero.setAttribute('aria-hidden', 'true');
@@ -487,3 +491,4 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => { /* offline é bônus */ });
 }
 renderizar();
+void persistencia.carregar().then(() => renderizar());

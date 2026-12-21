@@ -487,3 +487,16 @@ export function estadoDemo(agoraMs) {
   registrarAuditoria(estado.auditoria, { ator: 'sistema', acao: 'demo-semeada', tenantId: null, detalhe: 'Dados fictícios de demonstração carregados.' }, agoraMs);
   return estado;
 }
+
+// Capítulos da página de método (conteúdo do domínio, fora da UI).
+export const PASSOS_METODO = [
+    'Cada serviço é classificado pelo nível de risco: conteúdo proibido a menores, público provável, interação social, compras e dado sensível.',
+    'Conteúdo proibido a menores veda autodeclaração, conforme o Guia da ANPD de 09/12/2026. Checkbox não prova idade.',
+    'O fluxo é proporcional ao nível: quanto maior o risco, mais forte o método e mais curta a retenção.',
+    'Prova mínima sem documento: resultado, método, instante e hash. Documento e imagem nunca ficam guardados.',
+    'Minimização: coletar além do necessário para a decisão é sinal de risco, não de capricho.',
+    'Resultado inconclusivo nunca libera conteúdo restrito. Menoridade identificada vai para rota de proteção.',
+    'Toda avaliação entra em fila por serviço, com deduplicação, conclusão registrada e trilha encadeada por hash.',
+    'Papéis admin, operador e público têm matriz única de autorização, imposta no servidor SaaS. Cada usuário pertence a um tenant e não enxerga outro.',
+    'O relatório de prontidão mostra níveis, vereditos, pendências e distância até 17/03/2027, com fonte e data. Não é aprovação da ANPD nem parecer jurídico.',
+];
