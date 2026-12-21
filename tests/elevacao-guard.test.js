@@ -2,17 +2,17 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // Guardas de nascimento (piso dos 694 + design): identidade própria
-// de portaria de idade, tokens versionados, UI sem monolito,
+// de catraca de portaria, tokens versionados, UI sem monolito,
 // innerHTML proibido e fonte datada presente.
 const ler = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
 describe('guardas de elevação', () => {
-  it('identidade própria: creme, ameixa, coral e menta', () => {
+  it('identidade própria: trilho ameixa, vidro, coral e menta da catraca', () => {
     const css = ler('src/styles.css').toLowerCase();
-    expect(css).toContain('--creme: #fdf3e7');
-    expect(css).toContain('--ameixa: #3d1145');
+    expect(css).toContain('--trilho: #24102e');
+    expect(css).toContain('--vidro: #e9ede8');
     expect(css).toContain('--coral: #d64524');
-    expect(css).toContain('--menta: #1f7a6d');
+    expect(css).toContain('--menta: #14705f');
     for (const proibida of ['#0a1628', '#00d4b8', '#ffb020']) {
       expect(css).not.toContain(proibida);
       expect(ler('index.html').toLowerCase()).not.toContain(proibida);

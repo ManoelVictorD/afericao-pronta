@@ -1,9 +1,25 @@
 {
-  "paths": [
-    "src",
-    "index.html",
-    "public/observabilidade-ui.js"
+  "grupos": [
+    {
+      "nome": "codigo",
+      "paths": [
+        "src/main.js",
+        "src/styles.css",
+        "src/lib",
+        "src/server.mjs",
+        "src/node.d.ts",
+        "index.html",
+        "public/observabilidade-ui.js"
+      ],
+      "maxBytes": 94748
+    },
+    {
+      "nome": "fontes",
+      "paths": [
+        "src/fonts"
+      ],
+      "maxBytes": 60000
+    }
   ],
-  "maxBytes": 79806,
-  "nota": "medido 76005 bytes em 20/12/2026 no nascimento +5% ratchet; meta: reduzir"
+  "nota": "medido em 21/12/2026 no redesenho anti-arquetipo: codigo 90236 bytes +5% ratchet; fontes auto-hospedadas OFL 49768 bytes com teto proprio de 60000 (limite de design 100 KB); meta: reduzir"
 }

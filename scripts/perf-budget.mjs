@@ -18,8 +18,16 @@ function bytes(p) {
   } finally { if (fd !== undefined) closeSync(fd); }
   return readdirSync(p).filter((n) => !["node_modules", "coverage", "dist", "__pycache__"].includes(n)).reduce((s, n) => s + bytes(join(p, n)), 0);
 }
-let total = 0;
-for (const rel of cfg.paths) { const b = bytes(join(raiz, rel)); console.log(`${rel}: ${b} bytes`); total += b; }
-console.log(`total ${total} bytes; budget ${cfg.maxBytes} bytes (${cfg.nota})`);
-if (total > cfg.maxBytes) { console.error("PERF BUDGET ESTOURADO"); process.exit(1); }
+// Grupos separados: código e fontes auto-hospedadas têm tetos próprios,
+// para fonte nunca esconder crescimento de código nem o contrário.
+const grupos = cfg.grupos ?? [{ nome: "total", paths: cfg.paths, maxBytes: cfg.maxBytes }];
+let estourou = false;
+for (const grupo of grupos) {
+  let total = 0;
+  for (const rel of grupo.paths) { const b = bytes(join(raiz, rel)); console.log(`${grupo.nome} ${rel}: ${b} bytes`); total += b; }
+  console.log(`${grupo.nome}: total ${total} bytes; budget ${grupo.maxBytes} bytes`);
+  if (total > grupo.maxBytes) { console.error(`PERF BUDGET ESTOURADO: ${grupo.nome}`); estourou = true; }
+}
+console.log(`nota: ${cfg.nota}`);
+if (estourou) process.exit(1);
 console.log("OK: dentro do orçamento de performance.");

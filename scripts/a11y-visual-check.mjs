@@ -113,7 +113,7 @@ try {
     await page.waitForTimeout(1200);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     const hero = await page.getByText('Checkbox de idade não é aferição.').count();
-    const dias = await page.locator('.linha-servico').count();
+    const dias = await page.locator('.faixa-servico').count();
     const busy = await page.evaluate(() => document.getElementById('app')?.getAttribute('aria-busy'));
     if (busy !== 'false') { console.error(`${nome}: estado carregando não terminou (aria-busy=${busy})`); falhas += 1; }
     await page.evaluate(() => {

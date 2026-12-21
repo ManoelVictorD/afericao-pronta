@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aferição Pronta: idade por nível de risco, sem guardar documento</title>
 <meta name="description" content="SaaS de aferição de idade por nível de risco conforme o Guia da ANPD de 09/12/2026: classificação por serviço, fluxo proporcional, prova mínima sem guardar documento, trilha auditável e relatório de prontidão.">
-<meta name="theme-color" content="#3d1145">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#24102e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -22,13 +22,26 @@
 </head>
 <body>
 <a class="skip-link" href="#app">Pular para o conteúdo</a>
-<header class="topo"><div class="interno">
-<a class="marca" href="#/"><span class="carimbo-mini" aria-hidden="true">18+</span> Aferição Pronta<small>a portaria que prova sem guardar documento</small></a>
-<nav aria-label="Navegação principal"><a href="#/">Avaliar fluxo</a><a href="#/painel">Painel da plataforma</a><a href="#/metodo">Método e fontes</a></nav>
-<span class="faixa-topo">Demonstração com plataformas fictícias</span>
-</div></header>
-<main id="app" tabindex="-1" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton" aria-hidden="true"></div><p>Carregando a classificação de risco…</p></div><noscript><p class="erro">O Aferição Pronta precisa de JavaScript. Nesta demonstração tudo roda localmente, no seu aparelho.</p></noscript></main>
-<footer class="rodape"><p>Aferição Pronta: <strong>provar a faixa etária sem virar depósito de documento de menor</strong>. Guia da ANPD de 09/12/2026, adaptação até 17/03/2027. <a href="#/metodo">Método e fontes</a>.</p></footer>
+<div class="catraca">
+<aside class="trilho-lateral">
+<a class="placa" href="#/">
+<svg class="desenho-catraca" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><circle cx="36" cy="36" r="7"></circle><path d="M36 36 L67 36 M36 36 L20 9 M36 36 L20 63"></path></svg>
+<span class="placa-nome">Aferição<br>Pronta</span>
+<span class="placa-sub">a portaria que prova sem guardar documento</span>
+</a>
+<nav class="portoes" aria-label="Portões da portaria">
+<a href="#/" data-portao=""><span class="portao-num" aria-hidden="true">01</span><span class="portao-texto">Avaliar fluxo<small>o checkbox basta aqui?</small></span></a>
+<a href="#/painel" data-portao="painel"><span class="portao-num" aria-hidden="true">02</span><span class="portao-texto">Painel da plataforma<small>fila, prontidão e trilha</small></span></a>
+<a href="#/metodo" data-portao="metodo"><span class="portao-num" aria-hidden="true">03</span><span class="portao-texto">Método e fontes<small>Guia da ANPD, 09/12/2026</small></span></a>
+</nav>
+<p class="aviso-trilho">Demonstração com plataformas fictícias. Nenhum documento é pedido ou guardado.</p>
+<p class="prazo-trilho"><strong>17/03/2027</strong><span>prazo de adaptação ao Guia</span></p>
+</aside>
+<div class="palco">
+<main id="app" tabindex="-1" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="barra-carregando" aria-hidden="true"></div><p>Carregando a classificação de risco…</p></div><noscript><p class="erro">O Aferição Pronta precisa de JavaScript. Nesta demonstração tudo roda localmente, no seu aparelho.</p></noscript></main>
+<footer class="registro"><p>Aferição Pronta: <strong>provar a faixa etária sem virar depósito de documento de menor</strong>. Guia da ANPD de 09/12/2026, adaptação até 17/03/2027. <a href="#/metodo">Método e fontes</a>.</p></footer>
+</div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="./src/main.js"></script>
 <script src="register-sw.js" defer></script>

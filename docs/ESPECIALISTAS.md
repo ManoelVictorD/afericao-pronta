@@ -6,11 +6,11 @@ Camada de especialistas aplicada no nascimento e verificada no nascimento em 20/
 |---|---|---|---|
 | ESP-01 | Produto/requisitos | PASSA | Guia da ANPD de 09/12/2026 com autodeclaração vedada e prazos de 2027, fonte datada em `scripts/frescor-dados.json`, frescor reprovando vencimento em `scripts/check-frescor.mjs` e produto em `docs/PRODUTO.md` |
 | ESP-02 | Arquitetura de software | PASSA | núcleo puro em `src/lib/afericao.js` compartilhado entre interface e servidor, decisão registrada em `docs/ARQUITETURA.md` e `docs/adr/0001-registro-de-decisoes.md` |
-| ESP-03 | UX/UI/design system | PASSA | identidade de portaria de idade com tokens em `src/styles.css`, estados nomeados em `docs/DESIGN.md`, screenshots desktop, tablet e celular com baseline versionada e zero overflow |
+| ESP-03 | UX/UI/design system | PASSA | catraca de portaria com trilho lateral, ficha pautada, régua de risco e barra de veredito, referência nomeada e anti-referências em `docs/DESIGN.md`, descritor em `docs/interface-descritor.json`, detector 0,39 na casca e 0,07 no descritor contra os nove irmãos do cluster (antes 0,73), folha de contato desktop e celular, matriz de 8 larguras sem overflow e regressão em `tests/anti-arquetipo.test.js` |
 | ESP-04 | Front-end | PASSA | `src/main.js` sem monolito e sem innerHTML, CSP no HTML, console silencioso por `scripts/console-check.mjs`, build Vite no CI |
 | ESP-05 | Back-end/API | PASSA | contrato em `docs/API.md`, servidor em `src/server.mjs`, respostas 404 cruzado e 403 por papel provadas por HTTP adversarial em `tests/servidor.test.js`, carga em `tests/carga.k6.js` |
 | ESP-06 | Dados/BI | PASSA | dicionário em `docs/DICIONARIO-DE-DADOS.md`, trilha de auditoria encadeada por hash e frescor da fonte vigiado por script |
-| ESP-07 | Mobile/PWA | PASSA | manifest e service worker em `public/`, viewport celular 390x844 no QA visual e `docs/MOBILE.md` |
+| ESP-07 | Mobile/PWA | PASSA | manifest e service worker em `public/` com cache versionado do redesenho, trilho que vira faixa de portões no celular, matriz 320 a 1920 px, celular rolado até o fim e `docs/MOBILE.md` |
 | ESP-08 | Desktop | N/A | sem app desktop: superfície inexistente, produto é web e servidor local |
 | ESP-09 | IoT/embarcados | N/A | sem firmware nem hardware: superfície inexistente |
 | ESP-10 | Cloud/DevOps/SRE | PASSA | workflows por SHA com actions.lock, Dependabot com cooldown, Pages publicado, SLO em `docs/SLO.md` e rollback em `docs/ROLLBACK.md` |
@@ -127,3 +127,18 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   runbook; tracing distribuído é N/A sem serviço próprio em rede e
   log estruturado vale onde há serviço, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: aplicado: cartão de modelo existente expandido com avaliação, viés, deriva, alternativa sem automação e humano no circuito; cartão do conjunto de dados em `docs/DATASET-CARD.md`. Saída tratada como não confiável por quem consome, custo e latência locais medidos pelo orçamento, precisão pela suíte do CI.
+
+## Redesenho estrutural anti-arquétipo (21/12/2026)
+
+Sobre o HEAD 36c26caaf2a3, dono único desta passada: cluster de dez
+repos com score 0,73 entre si na varredura semanal. ESP-03, ESP-04,
+ESP-07, ESP-15 e ESP-16 reverificados no redesenho: estrutura nova de
+catraca de portaria com referência nomeada em `docs/DESIGN.md`,
+descritor em `docs/interface-descritor.json`, detector 0,39 na casca e
+0,07 no descritor contra cada um dos nove irmãos, folha de contato
+desktop e celular contra o cluster, matriz de 8 larguras sem overflow,
+alvos de pelo menos 44px, console zero, suíte verde com regressão em
+`tests/anti-arquetipo.test.js` e orçamento de código e fontes com
+tetos próprios em `scripts/perf-budget.json`. Funcionalidade,
+segurança e acessibilidade preservadas: núcleo, servidor e matriz de
+autorização intactos.

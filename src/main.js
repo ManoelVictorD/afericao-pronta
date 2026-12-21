@@ -54,7 +54,7 @@ function dataHora(ms) {
   return new Date(ms).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 }
 function campo(rotuloTexto, id, tipo = 'input', placeholder = '') {
-  const caixa = el('div');
+  const caixa = el('div', 'linha-campo');
   const rotulo = el('label', null, rotuloTexto);
   rotulo.htmlFor = id;
   const entrada = el(tipo);
@@ -65,7 +65,7 @@ function campo(rotuloTexto, id, tipo = 'input', placeholder = '') {
   return { caixa, entrada };
 }
 function seletor(id, rotuloTexto, opcoes, valorAtual, aoMudar) {
-  const caixa = el('div');
+  const caixa = el('div', 'linha-campo');
   const rotulo = el('label', null, rotuloTexto);
   rotulo.htmlFor = id;
   const select = el('select');
@@ -105,9 +105,21 @@ const TEXTO_NIVEL = {
   critico: 'CRÍTICO', alto: 'ALTO', medio: 'MÉDIO', baixo: 'BAIXO', invalido: 'INVÁLIDO',
 };
 
+const FRASE_BARRA = {
+  conforme: 'A barra abre: o fluxo é proporcional ao risco.',
+  risco: 'A barra entreabre: há sinal de risco para corrigir.',
+  'nao-conforme': 'A barra bloqueia: este fluxo não pode liberar acesso.',
+  invalida: 'A barra bloqueia: confira os dados da ficha.',
+};
+
 function mostrarAvaliacao(saida, resultado) {
   const caixa = el('div', 'veredito');
-  caixa.append(el('div', `carimbo ${resultado.veredito}`, TEXTO_SELO[resultado.veredito]));
+  const catraca = el('div', 'catraca-veredito');
+  catraca.setAttribute('aria-hidden', 'true');
+  catraca.append(el('div', 'pivo'), el('div', `barra ${resultado.veredito}`));
+  caixa.append(catraca);
+  caixa.append(el('p', `selo-veredito ${resultado.veredito}`, TEXTO_SELO[resultado.veredito]));
+  caixa.append(el('p', null, FRASE_BARRA[resultado.veredito]));
   const corpo = el('div');
   corpo.append(el('p', null,
     `Nível de risco do serviço: ${TEXTO_NIVEL[resultado.classificacao.nivel]}. `
@@ -126,19 +138,21 @@ function mostrarAvaliacao(saida, resultado) {
   saida.replaceChildren(caixa);
 }
 
-function cartaoAvaliar() {
+function fichaAvaliar(aoTrocarServico) {
   const tenant = tenantAtual();
   const servicos = servicosDoTenant();
-  const cartao = el('section', 'cartao destaque');
-  cartao.append(el('p', 'rotulo', 'Avaliar fluxo de aferição'));
-  cartao.append(el('h2', null, 'O checkbox basta aqui?'));
-  cartao.append(el('p', null,
+  const ficha = el('section', 'ficha');
+  ficha.append(el('h2', null, 'O checkbox basta aqui?'));
+  ficha.append(el('p', null,
     'Escolha o serviço e o método em uso. Nenhum documento é pedido: '
     + 'a avaliação olha método, resultado, retenção e coleta, e devolve '
     + 'veredito com sinais. Não é aprovação da ANPD nem parecer jurídico.'));
   const selServico = seletor('servico', 'Serviço avaliado',
     servicos.map((s) => [s.id, `${s.nome} · risco ${TEXTO_NIVEL[classificarRisco(s).nivel]}`]),
-    servicos[0]?.id, () => {});
+    servicos[0]?.id, (id) => {
+      const servico = servicos.find((x) => x.id === id);
+      if (servico && aoTrocarServico) aoTrocarServico(classificarRisco(servico).nivel);
+    });
   const selMetodo = seletor('metodo', 'Método de aferição em uso',
     [['autodeclaracao', 'Autodeclaração (checkbox de idade)'],
       ['estimativa-sem-guardar', 'Estimativa de faixa etária sem guardar imagem'],
@@ -194,51 +208,90 @@ function cartaoAvaliar() {
     saida.replaceChildren(el('p', 'sucesso', r.duplicada
       ? `Avaliação igual já estava na fila: ocorrência somada (agora ${r.avaliacao.ocorrencias}).`
       : `Avaliação registrada: ${TEXTO_SELO[r.avaliacao.veredito]} (prova mínima ${r.avaliacao.prova}).`));
-    avisar('Avaliação registrada com carimbo.');
+    avisar('Avaliação registrada na portaria.');
   });
-  cartao.append(selServico.caixa, selMetodo.caixa, selResultado.caixa,
+  const acoes = el('div', 'acoes');
+  acoes.append(botao, botaoFila);
+  ficha.append(selServico.caixa, selMetodo.caixa, selResultado.caixa,
     liberou.caixa, guardouDoc.caixa, guardouImg.caixa, prova.caixa,
-    dados.caixa, botao, botaoFila, saida);
-  return cartao;
+    dados.caixa, acoes, saida);
+  return ficha;
 }
 
-function cartaoServicos() {
+function faixasServicos() {
   const tenant = tenantAtual();
-  const cartao = el('section', 'cartao');
-  cartao.append(el('p', 'rotulo', 'Serviços do tenant'));
-  cartao.append(el('h2', null, tenant.nome));
-  if (tenant.aviso) cartao.append(el('p', 'aviso', tenant.aviso));
+  const secao = el('section', 'faixas');
+  secao.append(el('h2', null, 'Faixas desta plataforma'));
+  secao.append(el('p', null, tenant.nome));
+  if (tenant.aviso) secao.append(el('p', 'aviso', tenant.aviso));
   for (const servico of servicosDoTenant()) {
     const c = classificarRisco(servico);
-    const linha = el('div', 'linha-servico');
-    linha.append(el('span', null, servico.nome));
-    linha.append(el('strong', `nivel ${c.nivel}`, TEXTO_NIVEL[c.nivel]));
-    cartao.append(linha);
-    cartao.append(el('p', 'vazio',
+    const faixa = el('div', `faixa-servico ${c.nivel}`);
+    const cabeca = el('div', 'faixa-cabeca');
+    cabeca.append(el('span', 'faixa-nome', servico.nome));
+    cabeca.append(el('strong', `nivel ${c.nivel}`, TEXTO_NIVEL[c.nivel]));
+    faixa.append(cabeca);
+    faixa.append(el('p', 'faixa-detalhe',
       `Público provável: ${servico.publicoProvavel}. Métodos aceitos: ${c.metodosAceitos.join(', ')}.`));
+    secao.append(faixa);
   }
   const relatorio = relatorioProntidao(estado, tenant.id, Date.now());
-  cartao.append(el('p', 'aviso',
+  secao.append(el('p', 'aviso',
     `Prontidão: ${relatorio.avaliacoes} avaliação(ões), ${relatorio.pendentes} pendente(s), `
     + `${relatorio.diasAtePrazo} dia(s) até o prazo de adaptação de 17/03/2027. `
     + `Fonte: ${relatorio.fonte}, ${relatorio.fonteData}.`));
-  cartao.append(el('p', 'vazio', 'Plataformas e serviços fictícios de demonstração. Nenhum dado real.'));
-  return cartao;
+  secao.append(el('p', 'vazio', 'Plataformas e serviços fictícios de demonstração. Nenhum dado real.'));
+  return secao;
+}
+
+function cabecalhoPortao(numero, nome, titulo, lede) {
+  const cabeca = el('div', 'cabecalho-portao');
+  cabeca.append(el('p', 'etiqueta-portao', `Portão ${numero} · ${nome}`));
+  cabeca.append(el('h1', null, titulo));
+  cabeca.append(el('p', 'lede', lede));
+  return cabeca;
+}
+
+function reguaRisco(nivelAtual) {
+  const regua = el('div', 'regua-risco');
+  regua.setAttribute('role', 'img');
+  const marcar = (nivel) => {
+    regua.setAttribute('aria-label',
+      `Régua de risco do serviço escolhido: nível ${TEXTO_NIVEL[nivel] ?? nivel}, `
+      + 'entre baixo, médio, alto e crítico.');
+    for (const degrau of regua.querySelectorAll('.degrau')) {
+      degrau.classList.toggle('ativo', degrau.dataset.nivel === nivel);
+    }
+  };
+  regua.append(el('p', 'regua-titulo', 'Régua de risco do serviço escolhido'));
+  const degraus = el('div', 'regua-degraus');
+  for (const nivel of ['baixo', 'medio', 'alto', 'critico']) {
+    const degrau = el('div', `degrau ${nivel}`);
+    degrau.dataset.nivel = nivel;
+    degrau.append(el('span', 'bloco'), el('span', null, TEXTO_NIVEL[nivel]));
+    degraus.append(degrau);
+  }
+  regua.append(degraus);
+  marcar(nivelAtual);
+  return { regua, marcar };
 }
 
 function paginaAvaliar() {
   const frag = document.createDocumentFragment();
-  frag.append(el('h1', null, 'Checkbox de idade não é aferição.'));
-  frag.append(el('p', 'lede',
+  frag.append(cabecalhoPortao('01', 'Avaliar fluxo',
+    'Checkbox de idade não é aferição.',
     'O Guia de Aferição de Idade da ANPD, de 09/12/2026, veda a '
     + 'autodeclaração para conteúdo proibido a menores. Aqui a plataforma '
     + 'classifica cada serviço pelo nível de risco, usa fluxo proporcional, '
     + 'guarda só prova mínima sem documento e demonstra prontidão com '
     + 'fonte e data, antes do prazo de 17/03/2027.'));
   frag.append(seletorTenant());
-  const grade = el('div', 'grade');
-  grade.append(cartaoAvaliar(), cartaoServicos());
-  frag.append(grade);
+  const primeiro = servicosDoTenant()[0];
+  const { regua, marcar } = reguaRisco(primeiro ? classificarRisco(primeiro).nivel : 'baixo');
+  frag.append(regua);
+  const mesa = el('div', 'mesa-portaria');
+  mesa.append(fichaAvaliar(marcar), faixasServicos());
+  frag.append(mesa);
   return frag;
 }
 
@@ -264,8 +317,7 @@ function tabela(cabecalhos, linhas, textoVazio) {
 function paginaPainel() {
   const tenant = tenantAtual();
   const frag = document.createDocumentFragment();
-  frag.append(el('h1', null, 'Painel da plataforma'));
-  frag.append(el('p', 'lede',
+  frag.append(cabecalhoPortao('02', 'Painel da plataforma', 'Painel da plataforma',
     'Visão do tenant: serviços classificados, fila de avaliações, relatório '
     + 'de prontidão e trilha de auditoria encadeada. No servidor SaaS, papel '
     + 'e isolamento entre tenants são impostos no servidor. Aqui o seletor '
@@ -276,14 +328,15 @@ function paginaPainel() {
     papelAtual, (v) => { papelAtual = v; renderizar(); }).caixa);
 
   const r = resumo(estado);
-  const metricas = el('div', 'metricas');
+  const contador = el('div', 'contador');
+  contador.setAttribute('aria-label', 'Contador da portaria');
   for (const [valor, nome] of [[r.tenants, 'tenants'], [r.servicos, 'serviços'],
     [r.pendentes, 'avaliações pendentes'], [r.naoConformes, 'não conformes']]) {
-    const caixa = el('div', 'metrica');
+    const caixa = el('div', 'contador-item');
     caixa.append(el('strong', null, String(valor)), el('span', null, nome));
-    metricas.append(caixa);
+    contador.append(caixa);
   }
-  frag.append(metricas);
+  frag.append(contador);
 
   if (pode(papelAtual, 'avaliacao:listar')) {
     frag.append(el('h2', null, 'Fila de avaliações deste tenant'));
@@ -387,12 +440,11 @@ function paginaPainel() {
 
 function paginaMetodo() {
   const frag = document.createDocumentFragment();
-  frag.append(el('h1', null, 'Método e fontes'));
-  frag.append(el('p', 'lede', `${FONTE.nome}, de ${FONTE.fonteData}. ${FONTE.fato}`));
-  const cartao = el('section', 'cartao');
-  cartao.append(el('h2', null, 'Como a aferição proporcional funciona'));
-  const lista = el('ol', 'roteiro');
-  for (const passo of [
+  frag.append(cabecalhoPortao('03', 'Método e fontes', 'Método e fontes',
+    `${FONTE.nome}, de ${FONTE.fonteData}. ${FONTE.fato}`));
+  frag.append(el('h2', null, 'Como a aferição proporcional funciona'));
+  const capitulos = el('ol', 'capitulos');
+  const passos = [
     'Cada serviço é classificado pelo nível de risco: conteúdo proibido a menores, público provável, interação social, compras e dado sensível.',
     'Conteúdo proibido a menores veda autodeclaração, conforme o Guia da ANPD de 09/12/2026. Checkbox não prova idade.',
     'O fluxo é proporcional ao nível: quanto maior o risco, mais forte o método e mais curta a retenção.',
@@ -402,9 +454,15 @@ function paginaMetodo() {
     'Toda avaliação entra em fila por serviço, com deduplicação, conclusão registrada e trilha encadeada por hash.',
     'Papéis admin, operador e público têm matriz única de autorização, imposta no servidor SaaS. Cada usuário pertence a um tenant e não enxerga outro.',
     'O relatório de prontidão mostra níveis, vereditos, pendências e distância até 17/03/2027, com fonte e data. Não é aprovação da ANPD nem parecer jurídico.',
-  ]) lista.append(el('li', null, passo));
-  cartao.append(lista);
-  frag.append(cartao);
+  ];
+  passos.forEach((passo, indice) => {
+    const item = el('li');
+    const numero = el('span', 'capitulo-num', String(indice + 1).padStart(2, '0'));
+    numero.setAttribute('aria-hidden', 'true');
+    item.append(numero, el('p', null, passo));
+    capitulos.append(item);
+  });
+  frag.append(capitulos);
   frag.append(el('p', 'aviso',
     'Limite honesto: esta página é demonstração com plataformas fictícias e '
     + 'código local. O produto executável é o servidor (npm run server), com '
@@ -415,6 +473,10 @@ function paginaMetodo() {
 
 function renderizar() {
   const rota = location.hash.replace('#/', '') || '';
+  for (const elo of document.querySelectorAll('[data-portao]')) {
+    if (elo.getAttribute('data-portao') === rota) elo.setAttribute('aria-current', 'page');
+    else elo.removeAttribute('aria-current');
+  }
   app.setAttribute('aria-busy', 'false');
   app.replaceChildren(
     rota === 'painel' ? paginaPainel() : rota === 'metodo' ? paginaMetodo() : paginaAvaliar(),
