@@ -1,7 +1,7 @@
 {
   "description": "Aferição Pronta: SaaS de aferição de idade por nível de risco conforme o Guia da ANPD de 09/12/2026, com fluxo proporcional, prova mínima sem guardar documento, isolamento multi-tenant no servidor e relatório de prontidão.",
   "devDependencies": {
-    "@eslint/js": "9.39.1",
+    "@eslint/js": "10.0.1",
     "@vitest/coverage-v8": "5.1.2",
     "axe-core": "4.14.1",
     "eslint": "9.39.1",
