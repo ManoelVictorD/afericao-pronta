@@ -12,8 +12,11 @@
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <script src="./frame-buster.js"></script>
 <script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/sinalizacao-condensada.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/ficha-serifada.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./src/styles.css">
 <link rel="stylesheet" href="a11y-elevacao.css">
+<noscript><link rel="stylesheet" href="./sem-js.css"></noscript>
 <meta property="og:title" content="Aferição Pronta">
 <meta property="og:description" content="Checkbox de idade não é aferição: risco por serviço, fluxo proporcional, prova mínima sem guardar documento e prontidão com fonte e data.">
 <meta property="og:type" content="website">
@@ -30,7 +33,7 @@
 <span class="placa-sub">a portaria que prova sem guardar documento</span>
 </a>
 <nav class="portoes" aria-label="Portões da portaria">
-<a href="#/" data-portao=""><span class="portao-num" aria-hidden="true">01</span><span class="portao-texto">Avaliar fluxo<small>o checkbox basta aqui?</small></span></a>
+<a href="#/" data-portao="" aria-current="page"><span class="portao-num" aria-hidden="true">01</span><span class="portao-texto">Avaliar fluxo<small>o checkbox basta aqui?</small></span></a>
 <a href="#/painel" data-portao="painel"><span class="portao-num" aria-hidden="true">02</span><span class="portao-texto">Painel da plataforma<small>fila, prontidão e trilha</small></span></a>
 <a href="#/metodo" data-portao="metodo"><span class="portao-num" aria-hidden="true">03</span><span class="portao-texto">Método e fontes<small>Guia da ANPD, 09/12/2026</small></span></a>
 </nav>
@@ -38,10 +41,88 @@
 <p class="prazo-trilho"><strong>17/03/2027</strong><span>prazo de adaptação ao Guia</span></p>
 </aside>
 <div class="palco">
-<main id="app" tabindex="-1" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="barra-carregando" aria-hidden="true"></div><p>Carregando a classificação de risco…</p></div><noscript><p class="erro">O Aferição Pronta precisa de JavaScript. Nesta demonstração tudo roda localmente, no seu aparelho.</p></noscript></main>
+<main id="app" tabindex="-1" aria-live="polite" aria-busy="false">
+<!-- Estado inicial pré-renderizado (AUD-04, 2026-12-23): o mesmo
+     conteúdo que src/main.js renderiza na rota inicial com a
+     demonstração, presente na primeira pintura e sem JavaScript.
+     O script substitui por conteúdo idêntico e atualiza valores
+     vivos, como os dias até o prazo. -->
+<div class="cabecalho-portao">
+<p class="etiqueta-portao">Portão 01 · Avaliar fluxo</p>
+<h1>Checkbox de idade não é aferição.</h1>
+<p class="lede">O Guia de Aferição de Idade da ANPD, de 09/12/2026, veda a autodeclaração para conteúdo proibido a menores. Aqui a plataforma classifica cada serviço pelo nível de risco, usa fluxo proporcional, guarda só prova mínima sem documento e demonstra prontidão com fonte e data, antes do prazo de 17/03/2027.</p></div>
+<div class="linha-campo">
+<label for="tenant">Plataforma (tenant)</label>
+<select id="tenant"><option value="plataforma-alfa">Plataforma Alfa (demonstração)</option><option value="jogo-beta">Jogo Beta (demonstração)</option></select></div>
+<div class="regua-risco" role="img" aria-label="Régua de risco do serviço escolhido: nível CRÍTICO, entre baixo, médio, alto e crítico.">
+<p class="regua-titulo">Régua de risco do serviço escolhido</p>
+<div class="regua-degraus">
+<div class="degrau baixo" data-nivel="baixo">
+<span class="bloco"></span>
+<span>BAIXO</span></div>
+<div class="degrau medio" data-nivel="medio">
+<span class="bloco"></span>
+<span>MÉDIO</span></div>
+<div class="degrau alto" data-nivel="alto">
+<span class="bloco"></span>
+<span>ALTO</span></div>
+<div class="degrau critico ativo" data-nivel="critico">
+<span class="bloco"></span>
+<span>CRÍTICO</span></div></div></div>
+<div class="mesa-portaria">
+<section class="ficha">
+<h2>O checkbox basta aqui?</h2>
+<p>Escolha o serviço e o método em uso. Nenhum documento é pedido: a avaliação olha método, resultado, retenção e coleta, e devolve veredito com sinais. Não é aprovação da ANPD nem parecer jurídico.</p>
+<div class="linha-campo">
+<label for="servico">Serviço avaliado</label>
+<select id="servico"><option value="area-adulta-exemplo">Área restrita Exemplo (fictícia) · risco CRÍTICO</option><option value="comunidade-exemplo">Comunidade Exemplo (fictícia) · risco ALTO</option></select></div>
+<div class="linha-campo">
+<label for="metodo">Método de aferição em uso</label>
+<select id="metodo"><option value="autodeclaracao">Autodeclaração (checkbox de idade)</option><option value="estimativa-sem-guardar">Estimativa de faixa etária sem guardar imagem</option><option value="documento-descarte-imediato">Documento com descarte imediato</option><option value="conta-verificada">Conta já verificada</option><option value="responsavel-confirmado">Responsável confirmado</option><option value="cartao-titular">Cartão do titular</option></select></div>
+<div class="linha-campo">
+<label for="resultado">Resultado da aferição</label>
+<select id="resultado"><option value="maioridade">Maioridade</option><option value="menoridade">Menoridade</option><option value="inconclusivo">Inconclusivo</option></select></div>
+<div class="marcacao">
+<input type="checkbox" id="liberou" checked>
+<label for="liberou">O acesso foi liberado após esse resultado</label></div>
+<div class="marcacao">
+<input type="checkbox" id="guardou-documento">
+<label for="guardou-documento">O documento ficou guardado</label></div>
+<div class="marcacao">
+<input type="checkbox" id="guardou-imagem">
+<label for="guardou-imagem">A imagem ficou guardada</label></div>
+<div class="marcacao">
+<input type="checkbox" id="prova-minima">
+<label for="prova-minima">Prova mínima registrada (resultado, método, instante e hash)</label></div>
+<div class="linha-campo">
+<label for="dados-coletados">Dados coletados além do resultado (separados por vírgula)</label>
+<input id="dados-coletados" autocomplete="off" placeholder="Ex.: cpf, endereco-completo"></div>
+<div class="acoes">
+<button>Avaliar fluxo</button>
+<button class="secundario">Registrar avaliação na fila</button></div>
+<div></div></section>
+<section class="faixas">
+<h2>Faixas desta plataforma</h2>
+<p>Plataforma Alfa (demonstração)</p>
+<p class="aviso">Checkbox de idade não basta onde há conteúdo proibido a menores: classifique o risco e prove sem guardar documento.</p>
+<div class="faixa-servico critico">
+<div class="faixa-cabeca">
+<span class="faixa-nome">Área restrita Exemplo (fictícia)</span>
+<strong class="nivel critico">CRÍTICO</strong></div>
+<p class="faixa-detalhe">Público provável: misto. Métodos aceitos: estimativa-sem-guardar, documento-descarte-imediato, conta-verificada, responsavel-confirmado.</p></div>
+<div class="faixa-servico alto">
+<div class="faixa-cabeca">
+<span class="faixa-nome">Comunidade Exemplo (fictícia)</span>
+<strong class="nivel alto">ALTO</strong></div>
+<p class="faixa-detalhe">Público provável: adolescentes. Métodos aceitos: estimativa-sem-guardar, documento-descarte-imediato, conta-verificada, responsavel-confirmado.</p></div>
+<p class="aviso">Prontidão: 1 avaliação(ões), 1 pendente(s), 85 dia(s) até o prazo de adaptação de 17/03/2027. Fonte: Guia de Aferição de Idade da ANPD, 2026-12-09.</p>
+<p class="vazio">Plataformas e serviços fictícios de demonstração. Nenhum dado real.</p></section></div>
+<noscript><p class="erro">Sem JavaScript você vê a ficha inicial, mas não avalia: ative o JavaScript para usar a demonstração, que roda só neste aparelho.</p></noscript>
+</main>
 <footer class="registro"><p>Aferição Pronta: <strong>provar a faixa etária sem virar depósito de documento de menor</strong>. Guia da ANPD de 09/12/2026, adaptação até 17/03/2027. <a href="#/metodo">Método e fontes</a>.</p></footer>
 </div>
 </div>
+<div class="estado-carregando" data-estado="carregando" role="status"><div class="barra-carregando" aria-hidden="true"></div><p>Carregando a classificação de risco…</p></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="./src/main.js"></script>
 <script src="register-sw.js" defer></script>

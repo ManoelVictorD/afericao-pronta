@@ -256,7 +256,18 @@ main > button { margin: 18px 0; }
 .erro { background: var(--fundo-erro); border-left-color: var(--perigo); }
 .sucesso { background: var(--fundo-ok); border-left-color: var(--ok); }
 .vazio { color: var(--tinta-suave); font-style: italic; }
-.estado-carregando { padding-top: 30px; }
+/* Carregando como sobreposição fixa fora do fluxo (AUD-04,
+   2026-12-23): o estado inicial já vem pré-renderizado no HTML e
+   a remoção desta camada nunca empurra conteúdo. Surge só se o
+   script demorar, para não piscar em carga rápida. */
+.estado-carregando {
+  position: fixed; inset: 0; z-index: 9999; display: grid;
+  align-content: center; gap: var(--ritmo); padding: var(--ritmo);
+  background: var(--vidro); color: var(--tinta);
+  opacity: 0; animation: estado-surge 0.01s linear 0.35s forwards;
+}
+.estado-carregando p { margin: 0; }
+@keyframes estado-surge { to { opacity: 1; } }
 .barra-carregando {
   height: 15px; max-width: 520px; border-radius: 0 8px 8px 0;
   background: repeating-linear-gradient(45deg, var(--linha-forte) 0 18px, var(--ficha) 18px 32px);

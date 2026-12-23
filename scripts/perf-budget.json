@@ -11,7 +11,7 @@
         "index.html",
         "public/observabilidade-ui.js"
       ],
-      "maxBytes": 99661
+      "maxBytes": 106039
     },
     {
       "nome": "fontes",
@@ -21,5 +21,5 @@
       "maxBytes": 60000
     }
   ],
-  "nota": "medido em 21/12/2026 apos o cofre ESP-13 (AES-GCM): codigo 97707 bytes, teto medido +2% ratchet (antes +5%); fontes auto-hospedadas OFL 49768 bytes com teto proprio de 60000 (limite de design 100 KB); meta: reduzir"
+  "nota": "medido em 23/12/2026 após a pré-renderização do estado inicial (AUD-04, CLS zero nas 10 larguras): código 103959 bytes, teto medido +2% ratchet; o HTML inicial maior (9824 bytes, cerca de 3,3 KB gzip) troca bytes por estabilidade de layout e conteúdo sem JavaScript; fontes auto-hospedadas OFL 49768 bytes com teto próprio de 60000 (limite de design 100 KB); meta: reduzir"
 }

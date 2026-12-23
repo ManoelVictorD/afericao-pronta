@@ -482,6 +482,7 @@ function renderizar() {
     else elo.removeAttribute('aria-current');
   }
   app.setAttribute('aria-busy', 'false');
+  document.querySelector('[data-estado="carregando"]')?.remove();
   app.replaceChildren(
     rota === 'painel' ? paginaPainel() : rota === 'metodo' ? paginaMetodo() : paginaAvaliar(),
   );
