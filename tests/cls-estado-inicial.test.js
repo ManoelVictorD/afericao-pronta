@@ -31,9 +31,10 @@ describe('CLS do estado inicial (AUD-04, 2026-12-23)', () => {
   it('sem JavaScript o conteúdo aparece e a sobreposição some', () => {
     const html = ler('index.html');
     expect(html).toContain('<noscript><link rel="stylesheet" href="./sem-js.css"></noscript>');
-    expect(existsSync(new URL('../sem-js.css', import.meta.url))).toBe(true);
+    // Só em public: na raiz o Vite incorporaria a folha ao CSS
+    // principal e esconderia o carregando também com JavaScript.
+    expect(existsSync(new URL('../sem-js.css', import.meta.url))).toBe(false);
     expect(existsSync(new URL('../public/sem-js.css', import.meta.url))).toBe(true);
-    expect(ler('sem-js.css')).toContain('.estado-carregando { display: none; }');
-    expect(ler('public/sem-js.css')).toBe(ler('sem-js.css'));
+    expect(ler('public/sem-js.css')).toContain('.estado-carregando { display: none; }');
   });
 });

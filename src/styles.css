@@ -264,10 +264,10 @@ main > button { margin: 18px 0; }
   position: fixed; inset: 0; z-index: 9999; display: grid;
   align-content: center; gap: var(--ritmo); padding: var(--ritmo);
   background: var(--vidro); color: var(--tinta);
-  opacity: 0; animation: estado-surge 0.01s linear 0.35s forwards;
+  visibility: hidden; animation: estado-surge 0.01s linear 0.35s forwards;
 }
 .estado-carregando p { margin: 0; }
-@keyframes estado-surge { to { opacity: 1; } }
+@keyframes estado-surge { to { visibility: visible; } }
 .barra-carregando {
   height: 15px; max-width: 520px; border-radius: 0 8px 8px 0;
   background: repeating-linear-gradient(45deg, var(--linha-forte) 0 18px, var(--ficha) 18px 32px);
