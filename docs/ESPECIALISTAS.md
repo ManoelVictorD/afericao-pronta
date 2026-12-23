@@ -179,3 +179,8 @@ acrescentado onde faltava, nas classes já existentes.
   `forced-colors: active` via CDP sobre a página real do repositório,
   com `matchMedia` ativo e estilos computados conferidos; números e
   HEAD final no relatório da passada de 2026-12-22 16:30, frente B.
+
+## Passada ESP-18 e ESP-19 de 2026-12-23
+
+- ESP-18 Documentação e DX: PASSA nesta passada. Criado `llms.txt` na raiz com título, resumo coerente com o README e links só para arquivos existentes, conferidos um a um. Índice Diátaxis em `docs/DOCUMENTACAO.md` separando tutorial, guia de tarefa, referência e explicação sobre os documentos que existem, com modo ausente registrado quando for o caso, sem conteúdo inventado.
+- ESP-19 Release e supply chain: PASSA nesta passada no recorte conferido. `SECURITY.md` ganhou tabela de versões suportadas verdadeira para a versão real do repo (1.0.0), preservado o canal de reporte já existente. CHANGELOG conferido contra essa versão. Guia de release existente em docs/RELEASE.md.
