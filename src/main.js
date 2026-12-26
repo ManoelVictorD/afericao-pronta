@@ -477,11 +477,8 @@ function paginaMetodo() {
 
 function renderizar() {
   const rota = location.hash.replace('#/', '') || '';
-  document.title = rota === 'painel'
-    ? 'Painel de prontidão: Aferição Pronta'
-    : rota === 'metodo'
-      ? 'Método de aferição: Aferição Pronta'
-      : 'Aferição Pronta: idade por nível de risco, sem guardar documento';
+  document.title = rota === 'painel' ? 'Painel de prontidão: Aferição Pronta'
+    : rota === 'metodo' ? 'Método de aferição: Aferição Pronta' : 'Aferição Pronta: idade por nível de risco, sem guardar documento';
   for (const elo of document.querySelectorAll('[data-portao]')) {
     if (elo.getAttribute('data-portao') === rota) elo.setAttribute('aria-current', 'page');
     else elo.removeAttribute('aria-current');
