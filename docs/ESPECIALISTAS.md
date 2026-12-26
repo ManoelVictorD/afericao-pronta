@@ -188,3 +188,33 @@ acrescentado onde faltava, nas classes já existentes.
 ## ESP-20 Observabilidade e incidente: correção pós-re-auditoria de 2026-12-23
 
 - Veredito ESP-20: PASSA nesta correção. A re-auditoria da passada de 2026-12-23 16:30 reprovou `docs/RUNBOOK.md` por similaridade de molde com runbooks de outros repositórios. O documento foi reescrito específico deste serviço: runbook reescrito cobrindo a demonstração e o servidor local de referência, com a rota de saúde e o frescor do guia da ANPD. Temas de subida, saúde, diagnóstico, rollback e escalação presentes, com comandos reais do repositório.
+
+## Vereditos ESP-15 a ESP-21 de 2026-12-26
+
+A aferição de idade por risco roda local e cifrada; a passada olhou
+para o que o visitante vê e para o que o servidor de referência lê.
+
+- ESP-15, imagem responsiva: N/A. A interface não mostra imagem de
+  conteúdo; só há ícones e capturas do manifesto. Sem imagem no
+  fluxo, não existe candidato de largura para declarar em srcset.
+- ESP-16, título por vista: PASSA com correção. As rotas por hash
+  avaliar, painel e método trocavam a tela mantendo o mesmo título;
+  agora renderizar atualiza document.title a cada vista, com título
+  descritivo próprio para painel de prontidão e para o método.
+- ESP-17, exceção silenciosa: PASSA com correção. Varredura completa
+  do código; o registro do service worker, que falhava calado, ganhou
+  justificativa escrita, e os blocos do cofre já declaravam o porquê
+  de seguir em memória quando o estado salvo está ilegível.
+- ESP-18, ambiente documentado: PASSA com correção. `.env.example`
+  novo cobre AFERICAO_PORTA do servidor local, QA_VISUAL_SHOTS, os
+  caminhos de navegador dos scripts e o CI da plataforma, sem valor
+  real em nenhum deles.
+- ESP-19, dependência no PR: PASSA. Job dependency-review no ci.yml,
+  só em pull request, SHA completo conferido no actions.lock, falha
+  em vulnerabilidade alta ou crítica de dependência mexida no PR.
+- ESP-20, alerta que chama gente: PASSA com correção. O SLO ganhou a
+  fronteira entre issue e chamado, ligada à classificação errada
+  reproduzível e à taxa de queima que já existia.
+- ESP-21, esquema de treino e serviço: N/A. Não há ML nem modelo
+  servido; a classificação por nível de risco é regra determinística
+  compartilhada entre página e servidor.
